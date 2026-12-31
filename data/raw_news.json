@@ -988,5 +988,32 @@
     "source": "vneconomy_taichinh",
     "label": "positive",
     "crawled_at": "2026-12-31T20:25:17.957069"
+  },
+  {
+    "title": "Chị gái cựu Giám đốc PNJ Lab rời Công ty Vàng bạc đá quý Phú Nhuận",
+    "description": "Bà Đặng Thị Lài, chị gái của nguyên giám đốc PNJ Lab, người có hơn 35 năm làm việc tại PNJ, xin từ nhiệm khỏi HĐQT Công ty Vàng bạc đá quý Phú Nhuận.",
+    "link": "https://vnexpress.net/chi-gai-cuu-giam-doc-pnj-lab-roi-cong-ty-vang-bac-da-quy-phu-nhuan-5162448.html",
+    "pub_date": "Thu, 31 Dec 2026 19:43:40 +0700",
+    "source": "vnexpress_kinh_doanh",
+    "label": "neutral",
+    "crawled_at": "2026-12-31T22:03:52.749668"
+  },
+  {
+    "title": "Giá xăng tăng thêm hơn 2.000 đồng một lít sau hai nấc điều chỉnh",
+    "description": "Giá xăng, dầu tăng 60-270 đồng từ 15h hôm nay (trừ diesel), sau đó đồng loạt đắt thêm 10% vào 0h ngày 1/1/2027 khi áp lại thuế VAT.",
+    "link": "https://vnexpress.net/gia-xang-dau-moi-nhat-hom-nay-31-12-5162120.html",
+    "pub_date": "Thu, 31 Dec 2026 15:01:14 +0700",
+    "source": "vnexpress_kinh_doanh",
+    "label": "positive",
+    "crawled_at": "2026-12-31T22:03:52.749955"
+  },
+  {
+    "title": "MSB hỗ trợ hộ kinh doanh quản lý dòng tiền, thuế trên nền tảng số",
+    "description": "MSB phát triển Shop360, tích hợp các công cụ thanh toán, quản lý doanh thu, tư vấn thuế và giải pháp tín dụng, hỗ trợ hộ kinh doanh thích ứng với phương thức vận hành mới.",
+    "link": "https://vnexpress.net/msb-ho-tro-ho-kinh-doanh-quan-ly-dong-tien-thue-tren-nen-tang-so-5162451.html",
+    "pub_date": "Thu, 31 Dec 2026 20:00:00 +0700",
+    "source": "vnexpress_kinh_doanh",
+    "label": "neutral",
+    "crawled_at": "2026-12-31T22:03:52.750479"
   }
 ]
