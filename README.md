@@ -1,5 +1,5 @@
-
 ## Cài đặt
+
 ```bash
 python -m venv venv
 venv\Scripts\activate
@@ -9,32 +9,47 @@ pip install pandas scikit-learn matplotlib seaborn fastapi uvicorn requests torc
 ## Sử dụng
 
 ### 1. Thu thập dữ liệu
+
 ```bash
 python -m src.data_collector
 ```
 
-### 2. Train ML models
+### 2. Phân tích dữ liệu (EDA)
+
+```bash
+python -m notebooks.eda
+```
+
+### 3. Train ML models + Cross Validation
+
 ```bash
 python -m src.train_ml
 ```
 
-### 3. Train Deep Learning (BERT)
+### 4. Train Deep Learning (BERT)
+
 ```bash
 python -m src.train_dl
 ```
 
-### 4. Chạy API
+### 5. Chạy API
+
 ```bash
 uvicorn src.api:app --reload
 ```
 
 API endpoints:
+
 - `GET /health` - Health check
 - `POST /predict/ml` - Dự đoán bằng SVM
 - `POST /predict/dl` - Dự đoán bằng BERT
+- `POST /predict/compare` - So sánh ML vs DL
 
 ## Tech Stack
-- Python, scikit-learn, PyTorch, Transformers
-- TF-IDF, Logistic Regression, Random Forest, SVM
-- BERT (bert-base-multilingual-cased)
-- FastAPI, Uvicorn
+
+- **Data**: RSS crawling, keyword-based labeling
+- **ML**: TF-IDF, Logistic Regression, Random Forest, SVM (scikit-learn)
+- **DL**: BERT fine-tuning (PyTorch, Transformers)
+- **Evaluation**: Classification Report, Confusion Matrix, 5-Fold CV
+- **API**: FastAPI, Uvicorn
+- **Visualization**: Matplotlib, Seaborn
