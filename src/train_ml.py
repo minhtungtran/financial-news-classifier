@@ -161,6 +161,49 @@ def plot_accuracy_comparison(results):
     print("Đã lưu: logs/accuracy_comparison.png")
     plt.close()
 
+def cross_validate_models():
+    """5-Fold Cross Validation cho các mô hình ML."""
+    from sklearn.model_selection import cross_val_score
+    
+    df = load_data()
+    df['text'] = df['title'] + ' ' + df['description'].fillna('')
+    df['text'] = df['text'].apply(preprocess_text)
+    
+    tfidf = TfidfVectorizer(max_features=5000, ngram_range=(1, 2))
+    X = tfidf.fit_transform(df['text'])
+    y = df['label']
+    
+    models = {
+        "Logistic Regression": LogisticRegression(max_iter=1000, random_state=42),
+        "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
+        "SVM": SVC(kernel='linear', random_state=42),
+    }
+    
+    print("\n" + "="*50)
+    print("5-FOLD CROSS VALIDATION")
+    print("="*50)
+    
+    cv_results = {}
+    for name, model in models.items():
+        scores = cross_val_score(model, X, y, cv=5, scoring='accuracy')
+        cv_results[name] = {
+            "mean": round(float(scores.mean()), 4),
+            "std": round(float(scores.std()), 4),
+            "scores": [round(float(s), 4) for s in scores]
+        }
+        print(f"{name}: {scores.mean():.4f} (+/- {scores.std():.4f})")
+        print(f"  Folds: {scores}")
+    
+    # Lưu kết quả
+    import json
+    os.makedirs("logs", exist_ok=True)
+    with open("logs/cv_results.json", "w", encoding="utf-8") as f:
+        json.dump(cv_results, f, ensure_ascii=False, indent=2)
+    print("\nĐã lưu: logs/cv_results.json")
+    
+    return cv_results
 
 if __name__ == "__main__":
     train_and_evaluate()
+    cross_validate_models()
+    
